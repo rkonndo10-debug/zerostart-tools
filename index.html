@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroStart Lab — 2027年AI実務ワークフロー無料ツール集（完全ブラウザ完結）</title>
+  <meta name="description" content="AIサブスク年間コスト診断・承認ゲート付きエージェント指示文ビルダー・Shift_JIS対応の日本語PII（個人情報）オフライン検査ツールをすべて無料・ブラウザ完結で提供します。" />
+  <link rel="canonical" href="https://rkonndo10-debug.github.io/zerostart-tools/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ZeroStart Lab — 2027年AI実務ワークフロー無料ツール集" />
+  <meta property="og:description" content="完全ブラウザ完結・データ送信ゼロ。AIサブスク最適化診断、エージェント業務委任プロンプト設計、日本語PII＆Shift_JIS CSV検査を今すぐ利用できます。" />
+  <meta property="og:url" content="https://rkonndo10-debug.github.io/zerostart-tools/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZeroStart Lab AI実務ワークフロー無料ツール集",
+    "url": "https://rkonndo10-debug.github.io/zerostart-tools/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "inLanguage": "ja",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">ZeroStart Lab</span>
+        <span class="brand-sub">AI実務ワークフロー実用ツール集</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="#workspace" data-jump-tool="cost">① コスト診断</a>
+        <a href="#workspace" data-jump-tool="prompt">② 指示文設計</a>
+        <a href="#workspace" data-jump-tool="pii">③ PII・CSV検査</a>
+        <a href="#zenn-guide">Zenn技術書</a>
+        <a href="#recommended-gear">推薦書・機材(PR)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="hero-kicker">2027 Practical AI Workflow Utilities</p>
+        <h1>AIエージェント実務を安全・最小コストで回す無料ツール集</h1>
+        <p class="hero-lead">
+          Google AI Pro（Gemini 4・Gemini Task・Antigravity）や Meta Muse 無料版を現場導入する際につまずきやすい「重複サブスク整理」「承認ゲート付き業務委任」「AI貼付前の個人情報・文字化け検査」を、登録不要・ブラウザ完結で即実行できます。
+        </p>
+        <div class="privacy-bar" role="note">
+          <span><strong>完全クライアントサイド動作:</strong> 入力テキスト・読み込みCSVは一切外部サーバーへ送信されません。</span>
+          <span><strong>登録・課金不要:</strong> すべてのユーティリティを無料で利用できます。</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-section">
+      <div class="container">
+        <div class="tool-tabs" role="tablist" aria-label="実用ツール切替">
+          <button class="tool-tab" role="tab" aria-selected="true" aria-controls="panel-cost" data-tool="cost">
+            <span class="tool-tab-num">01</span>AIサブスク・コスト最適化診断
+          </button>
+          <button class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-prompt" data-tool="prompt">
+            <span class="tool-tab-num">02</span>業務委任プロンプト設計ビルダー
+          </button>
+          <button class="tool-tab" role="tab" aria-selected="false" aria-controls="panel-pii" data-tool="pii">
+            <span class="tool-tab-num">03</span>日本語PII＆Shift_JIS CSV検査
+          </button>
+        </div>
+
+        <!-- Tool 1: Cost Optimizer -->
+        <div id="panel-cost" class="tool-panel is-active" role="tabpanel">
+          <div class="panel-header">
+            <h2>2027年版 AIサブスク・コスト最適化シミュレーター</h2>
+            <p>現在契約中（または検討中）のAIプランにチェックを入れると、機能重複を洗い出して年間削減額と最小構成を自動計算します。</p>
+          </div>
+
+          <div class="split-layout">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="workload-select">主な実務用途</label>
+                <select id="workload-select">
+                  <option value="automation">日常業務の自動化・一次情報リサーチ中心</option>
+                  <option value="coding">ソフトウェア開発・スクリプト自動化中心</option>
+                  <option value="writing">記事執筆・資料作成・編集レビュー中心</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <span class="field-label">契約中・検討中のプランを選択（2026年12月目安レート）</span>
+                <div id="plan-checkboxes" class="plan-list"></div>
+              </div>
+            </div>
+
+            <div class="result-sheet" aria-live="polite">
+              <div class="metric-pair">
+                <div class="metric-box">
+                  <div class="metric-label">現在の月額合計</div>
+                  <div id="cost-current-monthly" class="metric-value">¥0</div>
+                  <div id="cost-current-annual" class="metric-sub">年間 ¥0</div>
+                </div>
+                <div class="metric-box highlight">
+                  <div class="metric-label">年間コスト削減ポテンシャル</div>
+                  <div id="cost-savings-annual" class="metric-value">¥0</div>
+                  <div id="cost-savings-monthly" class="metric-sub">月間 ¥0 削減可能</div>
+                </div>
+              </div>
+              <div class="field-group">
+                <div class="field-label">推奨する最小コスト構成</div>
+                <p id="cost-recommended-stack" style="margin:0; font-weight:600; color:var(--accent-indigo);"></p>
+              </div>
+              <div>
+                <div class="field-label">重複チェック＆見直しアドバイス</div>
+                <ul id="cost-advice-list" class="advice-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Prompt Builder -->
+        <div id="panel-prompt" class="tool-panel" role="tabpanel">
+          <div class="panel-header">
+            <h2>AIエージェント業務委任プロンプト設計ビルダー</h2>
+            <p>誤送信やハルシネーションを防ぐ「承認ゲート・一次情報制限・安全ガード」入りの構造化指示文を1クリックで生成します。</p>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:20px;">
+            <span style="font-size:0.82rem; color:var(--ink-muted); font-weight:600;">定番テンプレート:</span>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="morning">毎朝の一次情報収集（Gemini Task）</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="weekly">週次ふりかえり（Meta Muse無料枠）</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="code">公開前テスト＆PII検査（Antigravity）</button>
+          </div>
+
+          <div class="split-layout">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="prompt-agent">対象エージェント</label>
+                <select id="prompt-agent">
+                  <option value="Tasks in Gemini（Gemini Task 定期実行）">Tasks in Gemini（Gemini Task 定期実行）</option>
+                  <option value="Google Antigravity（開発・ファイル処理エージェント）">Google Antigravity（開発・ファイル処理エージェント）</option>
+                  <option value="Meta Muse（無料版・週次3タスク枠）">Meta Muse（無料版・週次3タスク枠）</option>
+                  <option value="汎用AIエージェント（チャット／自律実行）">汎用AIエージェント（チャット／自律実行）</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="prompt-schedule">実行タイミング / トリガー</label>
+                <input id="prompt-schedule" type="text" value="毎週 月・水・金の午前7:30" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="prompt-goal">業務ゴール（何を完了させたいか）</label>
+                <textarea id="prompt-goal" rows="3">直近72時間の Google AI・Python・Webセキュリティ公式一次情報を最大5件抽出し、実務への影響と確認アクションを整理する</textarea>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="prompt-format">出力フォーマット</label>
+                <input id="prompt-format" type="text" value="Markdown箇条書き（タイトル・発表日・公式URL・影響2行・次アクション1行）" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="prompt-gate">承認ゲート（権限境界レベル）</label>
+                <select id="prompt-gate">
+                  <option value="level1">Level 1: 読み取り・要約のみ（書き込み不可）</option>
+                  <option value="level2" selected>Level 2: 下書き生成まで（送信・公開は人間承認）</option>
+                  <option value="level3">Level 3: テスト＆PII検査通過後の限定反映</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <span class="field-label">安全・品質ガード</span>
+                <div class="check-row">
+                  <label class="check-item"><input id="guard-no-pii" type="checkbox" checked /> 個人情報出力を禁止</label>
+                  <label class="check-item"><input id="guard-primary" type="checkbox" checked /> 一次情報URLを必須化</label>
+                  <label class="check-item"><input id="guard-no-write" type="checkbox" checked /> 送信・決済の自律実行を禁止</label>
+                  <label class="check-item"><input id="guard-zero-budget" type="checkbox" checked /> 追加課金なし（無料枠内）</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-sheet">
+              <div class="field-group">
+                <label class="field-label" for="prompt-output">生成された構造化指示文（そのままコピペ可能）</label>
+                <textarea id="prompt-output" class="mono-box" rows="18" readonly></textarea>
+              </div>
+              <div class="btn-row">
+                <button id="copy-prompt-btn" type="button" class="btn btn-primary">指示文をコピー</button>
+                <span id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Offline Japanese PII & Shift_JIS CSV Scanner -->
+        <div id="panel-pii" class="tool-panel" role="tabpanel">
+          <div class="panel-header">
+            <h2>ブラウザ完結・日本語PII（個人情報）＆Shift_JIS CSV検査ツール</h2>
+            <p>AIチャット貼付やGitHub/Zenn公開の前に、全角数字・カッコ形式電話番号・スペース入り住所・予約外メールアドレス・マイナンバー疑いをオフライン検証します。</p>
+          </div>
+
+          <div class="drop-zone">
+            <div>
+              <strong>ローカルファイルをそのまま検査（アップロードなし）</strong><br />
+              <span id="pii-encoding-info">対応形式: .txt / .md / .csv（UTF-8・Shift_JIS/CP932自動判定）</span>
+            </div>
+            <input id="pii-file" type="file" accept=".txt,.md,.csv,.tsv,.json,.yaml,.yml" aria-label="検査するファイルを選択" />
+          </div>
+
+          <div class="split-layout">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="pii-input">検査対象テキスト（Markdown / CSV / メモ）</label>
+                <textarea id="pii-input" class="mono-box" rows="12" placeholder="ここにAIへ渡す前の文章やCSV内容を貼り付けてください..."></textarea>
+              </div>
+              <div class="btn-row">
+                <button id="pii-sample-btn" type="button" class="btn btn-secondary btn-sm">安全な架空サンプルで動作テスト</button>
+                <button id="pii-clear-btn" type="button" class="btn btn-secondary btn-sm">クリア</button>
+              </div>
+            </div>
+
+            <div class="result-sheet" aria-live="polite">
+              <div id="pii-banner" class="status-banner neutral">検査待ち</div>
+              <table class="findings-table">
+                <thead>
+                  <tr>
+                    <th>行</th>
+                    <th>種別コード</th>
+                    <th>検出内容</th>
+                    <th>マスク表記</th>
+                  </tr>
+                </thead>
+                <tbody id="pii-findings-body">
+                  <tr><td colspan="4" style="color:var(--ink-muted);">検査待ち</td></tr>
+                </tbody>
+              </table>
+              <p class="field-hint" style="margin-top:12px;">
+                ※<code>example.com</code> / <code>.invalid</code> などの予約ドメインは安全扱いとし、偽装ドメイン（例: 末尾部分一致）は確実に検知します。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 1 Cross-Link: Zenn Paid Book & Free Articles -->
+    <section id="zenn-guide" class="editorial-section">
+      <div class="container">
+        <p class="section-kicker">Zenn Technical Publications</p>
+        <h2 class="section-heading">体系的に学ぶ：Zenn技術記事（無料）＆実践レシピBook</h2>
+        <p class="section-lead">
+          これらのWebツールの背景にある一次情報設計・Pythonテスト実装・Gemini Task/Meta Muse安全運用レシピをZennで公開しています。
+        </p>
+
+        <div class="zenn-grid">
+          <div class="book-feature">
+            <div>
+              <div class="book-eyebrow">ZENN BOOK ｜ ZEROSTART AI実務シリーズ VOL.1</div>
+              <h3>2027年版 動くAIエージェント実務自動化レシピ</h3>
+              <p>
+                Gemini 4・Gemini Task・Google Antigravity・Meta Muse無料版を安全に使い分ける実践ガイド。全9章（約29,000字・一次情報出典リスト14件付き）。
+              </p>
+            </div>
+            <div>
+              <div class="book-meta" style="margin-bottom:14px;">価格 ¥500 ｜ 第1章・第2章は無料公開中</div>
+              <a id="zenn-book-cta" class="btn btn-accent" href="https://zenn.dev/" target="_blank" rel="noopener noreferrer">
+                Zennで無料公開チャプターを読む →
+              </a>
+            </div>
+          </div>
+
+          <div id="zenn-articles-list" class="article-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 2 Monetization: Rakuten Affiliate Curated Books & Gear -->
+    <section id="recommended-gear" class="editorial-section">
+      <div class="container">
+        <p class="section-kicker">Curated Books &amp; Desk Essentials</p>
+        <h2 class="section-heading">AI実務・開発効率を支える定番書籍＆作業環境アイテム</h2>
+        <div class="pr-disclosure" role="note">
+          <span class="pr-badge">PR / 広告</span>
+          <span>本セクションのリンクには楽天アフィリエイト（楽天市場・楽天ブックス）を利用しています。当サイト運営・無料ツール維持の原資となります。</span>
+        </div>
+
+        <div id="rakuten-curated-grid" class="curated-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-heading">プライバシー・データ取扱い方針</div>
+        <p>
+          当サイト（ZeroStart Lab）のすべての計算・プロンプト生成・PII/CSV検査機能はお使いのブラウザ内（JavaScript）のみで完結します。入力された文章やファイルが外部サーバーへ送信・保存されることはありません。
+        </p>
+        <p>
+          また、アクセス解析Cookieや個人識別トラッカーは設置していません。
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">運営情報・広告表記</div>
+        <p>運営: ZeroStart Lab（技術実用書・無料ツール制作）</p>
+        <p>広告表示: 一部セクションで楽天アフィリエイトを利用しています（景品表示法ステマ規制に基づくPR明記）。</p>
+        <p>透明性表記: サイト設計・検証補助に生成AI（Google Gemini / Antigravity）を活用し、自動テストおよび実機確認を経て公開しています。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./rakuten-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
