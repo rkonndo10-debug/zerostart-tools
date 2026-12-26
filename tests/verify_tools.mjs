@@ -11,17 +11,20 @@ const require = createRequire(import.meta.url);
 const cfgApi = require(path.join(rootDir, "rakuten-config.js"));
 const tools = require(path.join(rootDir, "app.js"));
 
-// 1. Test rakuten-config.js URL generation (fallback, a_id, directUrl, Zenn links)
+// 1. Test rakuten-config.js URL generation (directUrl verbatim, fallback, a_id, Zenn links)
 {
-  const item = cfgApi.ZEROSTART_CONFIG.curatedItems[0];
-  const fallbackUrl = cfgApi.buildRakutenLink(item, { rakutenAffiliateId: "" });
+  const liveItem = cfgApi.ZEROSTART_CONFIG.curatedItems[0];
+  assert.equal(cfgApi.buildRakutenLink(liveItem), "https://a.r10.to/h8aFxM");
+
+  const fallbackItem = { ...liveItem, directUrl: "" };
+  const fallbackUrl = cfgApi.buildRakutenLink(fallbackItem, { rakutenAffiliateId: "" });
   assert.ok(fallbackUrl.startsWith("https://books.rakuten.co.jp/search?sitem="));
 
-  const affUrl = cfgApi.buildRakutenLink(item, { rakutenAffiliateId: "abc123.def456" });
+  const affUrl = cfgApi.buildRakutenLink(fallbackItem, { rakutenAffiliateId: "abc123.def456" });
   assert.ok(affUrl.startsWith("https://hb.afl.rakuten.co.jp/hgc/abc123.def456/?pc="));
   assert.ok(affUrl.includes("books.rakuten.co.jp"));
 
-  const directItem = { ...item, directUrl: "https://a.r10.to/hTest123" };
+  const directItem = { ...fallbackItem, directUrl: "https://a.r10.to/hTest123" };
   assert.equal(cfgApi.buildRakutenLink(directItem, { rakutenAffiliateId: "abc" }), "https://a.r10.to/hTest123");
 
   assert.equal(cfgApi.buildZennBookUrl({ ...cfgApi.ZEROSTART_CONFIG, zennUsername: "" }), "https://zenn.dev/");

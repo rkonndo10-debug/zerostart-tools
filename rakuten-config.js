@@ -58,7 +58,7 @@
         priceHint: "目安 ¥2,400〜¥3,500",
         searchStore: "books",
         searchQuery: "Python 自動化 実務",
-        directUrl: "",
+        directUrl: "https://a.r10.to/h8aFxM",
       },
       {
         id: "book-security-design",
