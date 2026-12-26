@@ -26,12 +26,12 @@ const tools = require(path.join(rootDir, "app.js"));
 
   assert.equal(cfgApi.buildZennBookUrl({ ...cfgApi.ZEROSTART_CONFIG, zennUsername: "" }), "https://zenn.dev/");
   assert.equal(
-    cfgApi.buildZennBookUrl({ ...cfgApi.ZEROSTART_CONFIG, zennUsername: "@zerostart_lab" }),
-    "https://zenn.dev/zerostart_lab/books/ai-agent-workflow-2027"
+    cfgApi.buildZennBookUrl({ ...cfgApi.ZEROSTART_CONFIG, zennUsername: "@gitbook" }),
+    "https://zenn.dev/gitbook/books/ai-agent-workflow-2027"
   );
   assert.equal(
-    cfgApi.buildZennArticleUrl("2027-ai-agent-zero-cost-stack", { zennUsername: "zerostart_lab" }),
-    "https://zenn.dev/zerostart_lab/articles/2027-ai-agent-zero-cost-stack"
+    cfgApi.buildZennArticleUrl("2027-ai-agent-zero-cost-stack", { zennUsername: "gitbook" }),
+    "https://zenn.dev/gitbook/articles/2027-ai-agent-zero-cost-stack"
   );
 }
 

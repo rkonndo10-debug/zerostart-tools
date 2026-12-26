@@ -1,5 +1,5 @@
 /**
- * ZeroStart Lab — Single-file monetization & cross-link configuration
+ * GitBook — Single-file monetization & cross-link configuration
  *
  * 1) Rakuten Affiliate (Zero-KYC up to ¥3,000/month in Rakuten Cash):
  *    Paste your public Rakuten Affiliate ID (a_id) below, e.g.

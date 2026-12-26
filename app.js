@@ -1,5 +1,5 @@
 /**
- * ZeroStart Lab — Pure client-side interactive tools logic & DOM controller.
+ * GitBook — Pure client-side interactive tools logic & DOM controller.
  * Zero network calls, zero telemetry, zero data leaves the user's browser.
  */
 (function (root, factory) {
