@@ -21,8 +21,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   const ZEROSTART_CONFIG = {
     siteUrl: "https://rkonndo10-debug.github.io/zerostart-tools/",
-    // Set your Zenn username once connected (e.g. "zerostart_lab")
-    zennUsername: "",
+    // Zenn profile: https://zenn.dev/gitbook
+    zennUsername: "gitbook",
     // Set your Rakuten Affiliate ID (a_id) once registered at affiliate.rakuten.co.jp
     rakutenAffiliateId: "",
     zennBook: {
