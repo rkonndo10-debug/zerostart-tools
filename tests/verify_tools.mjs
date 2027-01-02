@@ -89,7 +89,7 @@ const tools = require(path.join(rootDir, "app.js"));
   assert.ok(codes.has("PII_MYNUMBER"), "Must catch spaced 12-digit MyNumber");
 }
 
-// 5. Verify HTML structural & stealth-marketing compliance
+// 5. Verify HTML structural & stealth-marketing compliance (index + standalone article)
 {
   const html = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
   const h1Matches = html.match(/<h1[\s>]/g) || [];
@@ -97,6 +97,15 @@ const tools = require(path.join(rootDir, "app.js"));
   assert.ok(html.includes("PR / 広告"), "Must clearly disclose PR/Rakuten Affiliate");
   assert.ok(html.includes("rakuten-config.js"), "Must load rakuten-config.js");
   assert.ok(html.includes("app.js"), "Must load app.js");
+  assert.ok(html.includes("./articles/python-automation-workflow-guide.html"), "Must link standalone article");
+
+  const artHtml = fs.readFileSync(path.join(rootDir, "articles", "python-automation-workflow-guide.html"), "utf8");
+  const artH1 = artHtml.match(/<h1[\s>]/g) || [];
+  assert.equal(artH1.length, 1, "Standalone article must have exactly one <h1>");
+  assert.ok(artHtml.includes("PR / 広告"), "Standalone article must disclose PR");
+  assert.ok(artHtml.includes("https://a.r10.to/h8aFxM"), "Standalone article must include unmodified official Rakuten URL");
+  assert.ok(artHtml.includes("https://docs.python.org/3/library/codecs.html"), "Standalone article must cite official Python docs");
+  assert.ok(artHtml.includes("2027年1月2日確認"), "Standalone article must include verification date");
 }
 
 console.log("ALL zerostart-tools VERIFICATION CHECKS PASSED (5/5 groups)");

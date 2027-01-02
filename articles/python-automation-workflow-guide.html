@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027年AIエージェント時代のPython実務自動化＆CSV安全設計ガイド | GitBook</title>
+  <meta name="description" content="AIエージェントが生成したPythonコードや日本の業務CSV（Shift_JIS/UTF-8 BOM）を安全に実務運用するための基礎設計と定番技術書の選び方を、2027年1月時点の公式一次情報にもとづいて解説します。" />
+  <link rel="canonical" href="https://rkonndo10-debug.github.io/zerostart-tools/articles/python-automation-workflow-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="2027年AIエージェント時代のPython実務自動化＆CSV安全設計ガイド" />
+  <meta property="og:description" content="Shift_JIS/UTF-8 BOM対策・日本語PII検査・承認ゲート設計まで、AI自動化を安全に回すためのPython実務ロードマップと定番書籍ガイド。" />
+  <meta property="og:url" content="https://rkonndo10-debug.github.io/zerostart-tools/articles/python-automation-workflow-guide.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a5f'/%3E%3Crect width='32' height='4' fill='%23b84a27'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='serif' font-weight='700' font-size='18' fill='%23fbf9f5'%3EG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .article-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    .article-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .article-shell h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      line-height: 1.38;
+      margin: 0 0 18px;
+      word-break: auto-phrase;
+    }
+    .article-shell h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .article-shell h3 {
+      font-size: 1.05rem;
+      margin: 22px 0 8px;
+      color: var(--accent-indigo);
+    }
+    .article-shell p {
+      margin: 0 0 16px;
+      color: var(--ink-primary);
+    }
+    .article-shell ul,
+    .article-shell ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+    }
+    .article-shell li {
+      margin-bottom: 8px;
+    }
+    .code-block {
+      background: #171a1f;
+      color: #f3f4f6;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin: 14px 0 22px;
+    }
+    .callout-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+      margin: 24px 0;
+    }
+    .callout-card h3 {
+      margin-top: 0;
+    }
+    .source-list {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      word-break: break-all;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "2027年AIエージェント時代のPython実務自動化＆CSV安全設計ガイド",
+    "author": {
+      "@type": "Organization",
+      "name": "GitBook"
+    },
+    "datePublished": "2027-01-02",
+    "dateModified": "2027-01-02",
+    "inLanguage": "ja",
+    "mainEntityOfPage": "https://rkonndo10-debug.github.io/zerostart-tools/articles/python-automation-workflow-guide.html"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">GitBook</span>
+        <span class="brand-sub">AI実務ワークフロー実用ツール集</span>
+      </a>
+      <nav class="site-nav" aria-label="記事ナビゲーション">
+        <a href="../index.html#cost">① コスト診断</a>
+        <a href="../index.html#prompt">② 指示文設計</a>
+        <a href="../index.html#pii">③ PII・CSV検査</a>
+        <a href="https://zenn.dev/gitbook/books/ai-agent-workflow-2027" target="_blank" rel="noopener noreferrer">Zenn技術書</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="article-meta">公開日: 2027-01-02 ｜ 一次情報確認日: 2027年1月2日確認 ｜ カテゴリ: Python実務自動化</div>
+    <h1>2027年AIエージェント時代のPython実務自動化＆CSV安全設計ガイド</h1>
+
+    <div class="pr-disclosure" role="note">
+      <span class="pr-badge">PR / 広告</span>
+      <span>本記事には楽天アフィリエイト（楽天ブックス）を利用した書籍紹介リンクが含まれます。紹介する技術仕様は公式ドキュメントの一次情報にもとづき検証しています。</span>
+    </div>
+
+    <p>
+      Gemini 4・Google Antigravity・Meta Muse 無料版といったエージェント型AIの普及により、定型データの集計やレポート生成スクリプトは数分で書ける時代になりました。しかし現場で自動処理が止まる原因の大半は、AIの推論力不足ではなく<strong>「日本の業務データ特有の仕様（Shift_JIS/CP932・UTF-8 BOM・セル内改行・個人情報混入）」</strong>を前提に設計していないことにあります。
+    </p>
+    <p>
+      本記事では、AIが生成したPython自動化スクリプトを安心してレビュー・運用するために押さえておくべき3つの設計原則と、体系的に基礎を固めるための定番Python自動化書の選び方を整理します。
+    </p>
+
+    <h2>1. 日本の業務CSVで最初に押さえるべき「CP932」と「UTF-8 BOM」</h2>
+    <p>
+      会計ソフトやEC管理画面から書き出した日本語CSVを扱う際、Python標準の <code>encoding="utf-8"</code> だけでは2つの罠を踏みます。
+    </p>
+    <ul>
+      <li><strong>UTF-8 BOM付きファイル</strong>: 素の <code>utf-8</code> で読むと先頭列名に不可視文字 <code>\ufeff</code> が残り、辞書キー参照が失敗します。Python公式 <code>codecs</code> 仕様では BOM を自動除去する <strong><code>utf-8-sig</code></strong> が用意されています。</li>
+      <li><strong>Windows Excel由来の Shift_JIS</strong>: 厳格な <code>shift_jis</code> コーデックでは <code>㈱</code>・<code>髙</code>・<code>①</code> などの機種依存文字で <code>UnicodeDecodeError</code> が発生します。Microsoft拡張（Windows-31J）に対応する <strong><code>cp932</code></strong> を使うのが安全です。</li>
+      <li><strong>セル内改行と <code>newline=""</code></strong>: Python公式 <code>csv</code> モジュールのドキュメントでは、クォート内の改行を壊さないためにファイルや <code>StringIO</code> を開く際 <strong><code>newline=""</code></strong> を明示することが推奨されています。</li>
+    </ul>
+
+    <pre class="code-block"><code>import csv
+import io
+from pathlib import Path
+
+def load_jp_csv_rows(path: Path) -&gt; list[dict[str, str]]:
+    raw = path.read_bytes()
+    if b"\x00" in raw[:4096]:
+        raise ValueError("バイナリファイルのため読み込みを中止しました")
+    if raw.startswith(b"\xef\xbb\xbf"):
+        text = raw.decode("utf-8-sig")
+    else:
+        for enc in ("utf-8", "cp932"):
+            try:
+                text = raw.decode(enc)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            raise ValueError("UTF-8 / CP932 のいずれでも厳密デコードできません")
+    return list(csv.DictReader(io.StringIO(text, newline="")))</code></pre>
+
+    <h2>2. AIへ渡す前に必須の「ローカル個人情報（PII）防御」</h2>
+    <p>
+      業務CSVやログをそのまま生成AIへ貼り付けると、意図せず電話番号・住所・メールアドレスなどの個人情報が混ざるリスクがあります。Python標準の <code>unicodedata.normalize("NFKC", text)</code> を通してから正規表現チェックを行えば、全角数字やカッコ付き電話番号の抜け漏れを大幅に減らせます。
+    </p>
+    <p>
+      手元のCSVをサーバーへ一切アップロードせず、ブラウザ内だけで Shift_JIS/UTF-8 自動判定と日本語PIIチェックを行いたい場合は、当サイトの無料ツールもそのまま利用できます。
+    </p>
+    <p>
+      <a class="btn btn-secondary btn-sm" href="../index.html#pii">ブラウザ完結・日本語PII＆Shift_JIS CSV検査ツールを開く →</a>
+    </p>
+
+    <h2>3. AI時代のPython実務自動化を体系的に学ぶ定番書籍（PR）</h2>
+    <p>
+      AIエージェントにコードを書かせる時代ほど、「エラーが出た原因を読み解く力」「テストを書いて壊れない仕組みにする基礎体力」が成果を左右します。ファイル操作・CSV/Excel処理・Webスクレイピング・定期自動化を体系的に学べるPython自動化関連の定番入門書を1冊手元に置いておくと、AI出力のレビュー精度が一気に安定します。
+    </p>
+
+    <div class="callout-card">
+      <div class="curated-cat">技術書・楽天ブックス（PR）</div>
+      <h3>Python 実務自動化・スクリプト設計の定番入門書を探す</h3>
+      <p>
+        ファイル一括処理・CSV/Excel自動化・API連携・例外設計まで、現場でそのまま使えるレシピがまとまったPython自動化ジャンルは、AI生成コードの監査用リファレンスとしても長く役立ちます。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-accent" href="https://a.r10.to/h8aFxM" target="_blank" rel="noopener noreferrer sponsored">
+          楽天ブックスでPython自動化書籍を見る（PR） →
+        </a>
+        <a class="btn btn-secondary" href="../index.html">
+          無料Webツール集トップへ戻る
+        </a>
+      </div>
+    </div>
+
+    <h2>4. AIエージェント運用の全体設計をまとめたZenn Book</h2>
+    <p>
+      Google AI Pro（Gemini 4・Gemini Task・Notebook 300ソース・Antigravity）と Meta Muse 無料版を安全に使い分ける実務レシピは、Zenn Book <strong>『2027年版 動くAIエージェント実務自動化レシピ』</strong>（¥300・前半2章無料公開・全9章）で詳しく解説しています。
+    </p>
+    <p>
+      <a class="btn btn-primary btn-sm" href="https://zenn.dev/gitbook/books/ai-agent-workflow-2027" target="_blank" rel="noopener noreferrer">
+        Zennで第1〜2章（無料公開）を読む →
+      </a>
+    </p>
+
+    <h2>参考一次情報（2027年1月2日確認）</h2>
+    <ul class="source-list">
+      <li>Python 公式ドキュメント <code>codecs</code>（標準エンコーディング <code>cp932</code> / <code>utf_8_sig</code>）: <a href="https://docs.python.org/3/library/codecs.html" target="_blank" rel="noopener noreferrer">https://docs.python.org/3/library/codecs.html</a></li>
+      <li>Python 公式ドキュメント <code>csv</code>（<code>newline=""</code> 推奨仕様・<code>DictReader</code>）: <a href="https://docs.python.org/3/library/csv.html" target="_blank" rel="noopener noreferrer">https://docs.python.org/3/library/csv.html</a></li>
+      <li>Python 公式ドキュメント <code>unicodedata</code>（NFKC 正規化仕様）: <a href="https://docs.python.org/3/library/unicodedata.html" target="_blank" rel="noopener noreferrer">https://docs.python.org/3/library/unicodedata.html</a></li>
+      <li>WHATWG Encoding Standard（UTF-8 / Shift_JIS 仕様）: <a href="https://encoding.spec.whatwg.org/" target="_blank" rel="noopener noreferrer">https://encoding.spec.whatwg.org/</a></li>
+      <li>IETF RFC 4180（CSV形式定義）: <a href="https://www.rfc-editor.org/info/rfc4180/" target="_blank" rel="noopener noreferrer">https://www.rfc-editor.org/info/rfc4180/</a></li>
+    </ul>
+
+    <p class="field-hint">
+      透明性表記: 本記事は2027年1月2日時点の公式一次ドキュメント確認および Python 3.12 実機検証にもとづき、構成整理の補助に生成AI（Google Gemini / Antigravity）を活用して編集しています。
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-heading">プライバシー方針</div>
+        <p>当サイト（GitBook）はアクセス解析Cookie・トラッカーを使用せず、ツール入力データを外部送信しません。</p>
+      </div>
+      <div>
+        <div class="footer-heading">運営情報・広告表記</div>
+        <p>運営: GitBook ｜ PR表記: 本ページは楽天アフィリエイトを利用しています。</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

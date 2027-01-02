@@ -29,10 +29,15 @@
       slug: "ai-agent-workflow-2027",
       title: "2027年版 動くAIエージェント実務自動化レシピ",
       subtitle: "Gemini 4・Gemini Task・Antigravity・Meta Museを安全に使い分ける実践ガイド",
-      priceLabel: "¥500（第1〜2章 無料公開）",
+      priceLabel: "¥300（第1〜2章 無料公開）",
       chaptersCount: 9,
     },
     zennArticles: [
+      {
+        slug: "python-shiftjis-utf8-csv-safe-loader",
+        title: "日本の業務CSV（Shift_JIS/UTF-8 BOM）を文字化けゼロで安全に読み込むPython＆JS実装",
+        tag: "Python / JS / CSV",
+      },
       {
         slug: "2027-ai-agent-zero-cost-stack",
         title: "2027年AIエージェント最小コスト構成：Google AI Pro＋Meta Muse無料版の役割分担設計",
