@@ -73,7 +73,7 @@
         priceHint: "目安 ¥2,600〜¥3,800",
         searchStore: "books",
         searchQuery: "Webセキュリティ 設計 入門",
-        directUrl: "",
+        directUrl: "https://a.r10.to/hgUZDM",
       },
       {
         id: "gear-monitor-light",
@@ -83,7 +83,7 @@
         priceHint: "目安 ¥3,500〜¥7,000",
         searchStore: "ichiba",
         searchQuery: "モニターライト 掛け式 LED",
-        directUrl: "",
+        directUrl: "https://a.r10.to/hPjZGv",
       },
       {
         id: "gear-laptop-stand",
@@ -93,7 +93,7 @@
         priceHint: "目安 ¥2,000〜¥4,000",
         searchStore: "ichiba",
         searchQuery: "ノートPCスタンド アルミ 折りたたみ",
-        directUrl: "",
+        directUrl: "https://a.r10.to/hPC5Mb",
       },
     ],
   };

@@ -15,6 +15,9 @@ const tools = require(path.join(rootDir, "app.js"));
 {
   const liveItem = cfgApi.ZEROSTART_CONFIG.curatedItems[0];
   assert.equal(cfgApi.buildRakutenLink(liveItem), "https://a.r10.to/h8aFxM");
+  assert.equal(cfgApi.buildRakutenLink(cfgApi.ZEROSTART_CONFIG.curatedItems[1]), "https://a.r10.to/hgUZDM");
+  assert.equal(cfgApi.buildRakutenLink(cfgApi.ZEROSTART_CONFIG.curatedItems[2]), "https://a.r10.to/hPjZGv");
+  assert.equal(cfgApi.buildRakutenLink(cfgApi.ZEROSTART_CONFIG.curatedItems[3]), "https://a.r10.to/hPC5Mb");
 
   const fallbackItem = { ...liveItem, directUrl: "" };
   const fallbackUrl = cfgApi.buildRakutenLink(fallbackItem, { rakutenAffiliateId: "" });
